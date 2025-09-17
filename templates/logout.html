@@ -1,0 +1,13 @@
+<h2>Log In</h2>
+{% if messages %}
+{% for message in messages %}
+<div class="text-uppercase text-center mb-5 alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" id="alert">{{ message }}</div>
+{% endfor %}
+{% endif %}
+<ul>
+    <form method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">Log in</button>
+    </form>
+</ul>

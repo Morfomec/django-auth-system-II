@@ -1,0 +1,92 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="{% static 'static/styles.css' %}" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'static/style.css' %}">
+    <style>
+        .datatable-bottom, .datatable-top {
+
+            padding: 35px 0px;
+            margin-top: 50px;
+            }
+        #datatablesSimple{
+            margin-top: 50px;
+            /* border: 0.5px solid black; */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5 " id="table1">
+        {% if messages %}
+              {% for message in messages %}
+              <div class="text-uppercase text-center mb-5 alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" id="alert">{{ message }}</div>
+              {% endfor %}
+              {% endif %}
+              
+        <h2 class="mb-7">Admin Panel</h2>
+
+        <form method="get" class="mb-4 d-flex justify-content-center">
+            <input type="text" name="q" class="form-control w-50 me-2" placeholder="Search by username" value="{{ request.GET.q }}">
+            <button type="submit" class="btn btn-primary me-2">Search</button>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Clear</a>
+        </form>
+        <table id="datatablesSimple" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <!-- <th>Name</th>
+                    <th>Email</th> -->
+                    <th>Edit</th>y7 
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in user %}
+                <tr>
+                    <td><a href="{% url 'user_details' s.id %}">{{s.username}}</a></td>
+                    <!-- <td>{{ s.username }}</td>
+                    <td>{{ s.first_name }} {{ s.last_name }}</td>
+                    <td>{{ s.email }}</td> -->
+                    <td><a href="{% url 'edit_users' s.id %}" class="btn btn-outline-primary btn-sm"> <span class="material-icons">create</span></a></td>
+                    <td><a href="{% url 'delete_users' s.id %}" class="btn btn-outline-danger btn-sm"> <span class="material-icons">delete</span></a></td>
+
+                    <!-- <td><a class="waves-effect waves-light btn">  <i class="material-icons">delete</i></a></td> -->
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+                        <form action="{% url 'logout' %}" method="POST">
+            
+                {% csrf_token %}
+
+              <!-- logout -->
+                <div class="d-flex justify-content-center mb-4">
+                  <button  type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block btn-lg gradient-custom-4 text-body">Log Out</button>
+                </div>
+                
+               
+                
+
+            
+                  <i class="fab fa-github"></i>
+                </button>
+              </div>
+            </form>
+  
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"></script>
+    <!-- <script>
+        const datatable = new simpleDatatables.DataTable("#datatablesSimple");
+    </script> -->
+</body>
+</html>

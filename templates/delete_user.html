@@ -1,0 +1,12 @@
+<h2>Delete User</h2>
+{% if messages %}
+{% for message in messages %}
+<div class="text-uppercase text-center mb-5 alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" id="alert">{{ message }}</div>
+{% endfor %}
+{% endif %}
+<p>Are you sure you want to delete user: <strong>{{data.username}}</strong>?</p>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+</form>

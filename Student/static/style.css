@@ -1,0 +1,108 @@
+/* ───────────  GLOBAL  ─────────── */
+:root {
+    --sb-primary:        #0d6efd;   /* tweak if you use a different brand colour */
+    --sb-gray-100:       #f8f9fa;
+    --sb-gray-200:       #e9ecef;
+    --sb-gray-900:       #212529;
+    --sb-radius:         .5rem;
+}
+
+html, body {
+    height: 100%;
+    background: var(--sb-gray-100);
+    font-family: "Roboto", "Segoe UI", sans-serif;
+}
+
+/* keep everything centred on large screens */
+.container,
+.container-fluid {
+    max-width: 1200px;
+}
+
+/* ───────────  HEADINGS  ─────────── */
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    color: var(--sb-gray-900);
+    margin-bottom: .75rem;
+}
+
+/* ───────────  TABLE  ─────────── */
+#datatablesSimple {
+    border-radius: var(--sb-radius);
+    overflow: hidden;                 /* keeps rounded corners */
+    background: #fff;
+    box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,.05);
+}
+
+#datatablesSimple thead th {
+    background: var(--sb-primary);
+    color: #fff;
+    border: none;
+    font-weight: 500;
+    white-space: nowrap;              /* prevents header break */
+}
+
+#datatablesSimple tbody tr:nth-child(even) {
+    background: var(--sb-gray-200);
+}
+
+#datatablesSimple tbody tr:hover {
+    background: rgba(13, 110, 253, .12);
+    cursor: pointer;
+}
+
+#datatablesSimple td, 
+#datatablesSimple th {
+    padding: .75rem 1rem;
+}
+
+/* highlight first column (username) slightly */
+#datatablesSimple tbody td:first-child {
+    font-weight: 500;
+}
+
+/* ───────────  SEARCH INPUT  ─────────── */
+.dataTable-input {                     /* class injected by Simple‑Datatables */
+    border: 1px solid var(--sb-gray-200);
+    border-radius: var(--sb-radius);
+    padding: .45rem .75rem;
+    width: 14rem;
+    max-width: 100%;
+    transition: border-color .2s;
+}
+.dataTable-input:focus {
+    outline: none;
+    border-color: var(--sb-primary);
+    box-shadow: 0 0 0 .1rem rgba(13,110,253,.25);
+}
+
+/* ───────────  PAGINATION  ─────────── */
+.dataTable-pagination li a {
+    border-radius: var(--sb-radius);
+    padding: .35rem .75rem;
+    margin: 0 .15rem;
+    color: var(--sb-primary);
+}
+.dataTable-pagination li.active a,
+.dataTable-pagination li a:hover {
+    background: var(--sb-primary);
+    color: #fff !important;
+}
+
+/* ───────────  RESPONSIVE TWEAKS  ─────────── */
+@media (max-width: 768px) {
+    #datatablesSimple thead {
+        display: none;                /* hide header on small screens */
+    }
+    #datatablesSimple tbody td {
+        display: block;
+        width: 100%;
+        text-align: right;
+    }
+    #datatablesSimple tbody td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: var(--sb-gray-900);
+    }
+}
